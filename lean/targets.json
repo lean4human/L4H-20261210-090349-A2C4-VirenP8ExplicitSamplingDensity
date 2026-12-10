@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090349-A2C4-VirenP8ExplicitSamplingDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a natural explicit sampling density that gives exact uniform average mixing on $P_8$? Take $a=2\\cos(2\\pi/9)$, $b=2\\cos(4\\pi/9)$ and $\\eta=1/1024$ and consider the following proposed construction.\n\n$$\n\\begin{aligned}\nP(x,y,z)={}&\\left(1-\\frac{\\cos(2x+y)+\\cos(x+2y)+\\cos(x-y)}{4}\\right)\\\\\n&{}\\times\\left(1-\\frac{\\cos(x+y-z)+\\cos(x+z)+\\cos(y+z)}{3}\\right),\n\\end{aligned}\n$$\n\n$$\nf(t)=2\\frac{\\eta}{\\pi}\\operatorname{sinc}^{2}(\\eta t)\\,P(at,bt,t).\n$$\n\nShow that $f(t)\\ge 0$ for every real $t$, that $f$ is $C^\\infty$ and Lebesgue integrable on $(0,\\infty)$, and that $\\int_0^\\infty f(t)\\,dt=1$. The same density must give, for every ordered pair of vertices $u,v$,\n\n$$\n\\int_0^\\infty f(t)\\,\\bigl|(\\exp(itA))_{uv}\\bigr|^2\\,dt=\\frac18.\n$$\n\nAlso establish the exact cosine moments for every ordered pair of mode indices $r,s$.\n\n$$\n\\int_0^\\infty f(t)\\cos((\\lambda_r-\\lambda_s)t)\\,dt\n=\\begin{cases}\n1 & r=s,\\\\\n-1/8 & r\\ne s\\ \\text{and}\\ r\\equiv s\\pmod{2},\\\\\n0 & r\\not\\equiv s\\pmod{2}.\n\\end{cases}\n$$",
+          "title": "An explicit sampling density for uniform average mixing on the eight-vertex path",
+          "value": "A closed formula gives a continuous observation-time law with exact uniform average mixing. The cosine moments specify how that single law acts on every pair of spectral modes."
+        },
+        "zh": {
+          "statement": "八顶点路径 $P_8$ 是否存在自然的显式采样密度，使量子游走实现精确的均匀平均混合？取 $a=2\\cos(2\\pi/9)$、$b=2\\cos(4\\pi/9)$、$\\eta=1/1024$，考察以下候选构造。\n\n$$\n\\begin{aligned}\nP(x,y,z)={}&\\left(1-\\frac{\\cos(2x+y)+\\cos(x+2y)+\\cos(x-y)}{4}\\right)\\\\\n&{}\\times\\left(1-\\frac{\\cos(x+y-z)+\\cos(x+z)+\\cos(y+z)}{3}\\right),\n\\end{aligned}\n$$\n\n$$\nf(t)=2\\frac{\\eta}{\\pi}\\operatorname{sinc}^{2}(\\eta t)\\,P(at,bt,t).\n$$\n\n证明对每个实数 $t$ 都有 $f(t)\\ge 0$，$f$ 在 $(0,\\infty)$ 上属于 $C^\\infty$ 且勒贝格可积，并满足 $\\int_0^\\infty f(t)\\,dt=1$。证明同一个密度对每一对有序顶点 $u,v$ 都给出下式。\n\n$$\n\\int_0^\\infty f(t)\\,\\bigl|(\\exp(itA))_{uv}\\bigr|^2\\,dt=\\frac18.\n$$\n\n同时证明对每一对有序模态指标 $r,s$ 都有以下精确的余弦矩。\n\n$$\n\\int_0^\\infty f(t)\\cos((\\lambda_r-\\lambda_s)t)\\,dt\n=\\begin{cases}\n1 & r=s,\\\\\n-1/8 & r\\ne s\\ \\text{且}\\ r\\equiv s\\pmod{2},\\\\\n0 & r\\not\\equiv s\\pmod{2}.\n\\end{cases}\n$$",
+          "title": "八顶点路径均匀平均混合的显式采样密度",
+          "value": "闭式公式给出实现精确均匀平均混合的连续观测时间分布。余弦矩刻画同一个分布对每一对谱模态的作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shourya Viren"
+        ],
+        "locator": "arXiv:2612.12347v1, §7, third question (#S7.p3.1), “Third, is there a natural explicit sampling density on P₈?” The mixing matrix and its average are defined in §1.1, equations (1.1)–(1.3).",
+        "path": "README.md",
+        "prior_credit": "Shourya Viren poses the explicit density question in §7. Proposition 3.7 proves existence of a smooth sampling density under the finite certificate hypotheses, and §7 asks for an explicit formula. The TrureTuring team proves the displayed construction in D5.S3.Quantum.Walks.VirenP8.ExplicitDensity.result at commit 76d1f264787e2e77f8e41874d41b5ceb1bae65eb, including all ordered mode moments and all ordered vertex mixing integrals. The finite support bound of at most sixteen times is the separate §7 second-item subquestion recorded as L4H-20261210-070839-90D6-VirenP8UniformAverageMixingSixteenTimes.",
+        "revision": "4d05891bde925b3e2201eab6af77e3df556cff96",
+        "sha256": "1dfddc206458fcfeaeefd12830c9d956feeb2b7b10ee9e743a48be4f5ee5ce28"
+      },
+      "state": "preparing",
+      "target_digest": "d7b02738cb6e769a88688ed8d8b4159d03e253e22a0b823009d498184996b84d"
+    }
+  }
 }
