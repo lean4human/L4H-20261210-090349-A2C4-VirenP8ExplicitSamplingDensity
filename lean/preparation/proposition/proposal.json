@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Index the vertices of $P_8$ by $0,\\ldots,7$. Its adjacency matrix $A$ has $A_{uv}=1$ if $|u-v|=1$ and $A_{uv}=0$ otherwise.",
+      "id": "path-adjacency",
+      "lean_fragment": "def VirenP8DensityTarget.adjacency : Matrix (Fin 8) (Fin 8) ℂ :=\n  Matrix.of fun u v => if u.val + 1 = v.val ∨ v.val + 1 = u.val then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $a=2\\cos(2\\pi/9)$, $b=2\\cos(4\\pi/9)$ and $\\eta=1/1024$ and consider the following proposed construction.",
+      "id": "first-frequency",
+      "lean_fragment": "a = 2 * Real.cos (2 * Real.pi / 9) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $a=2\\cos(2\\pi/9)$, $b=2\\cos(4\\pi/9)$ and $\\eta=1/1024$ and consider the following proposed construction.",
+      "id": "second-frequency",
+      "lean_fragment": "b = 2 * Real.cos (4 * Real.pi / 9) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $a=2\\cos(2\\pi/9)$, $b=2\\cos(4\\pi/9)$ and $\\eta=1/1024$ and consider the following proposed construction.",
+      "id": "scale",
+      "lean_fragment": "eta = 1 / 1024 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nP(x,y,z)={}&\\left(1-\\frac{\\cos(2x+y)+\\cos(x+2y)+\\cos(x-y)}{4}\\right)\\\\\n&{}\\times\\left(1-\\frac{\\cos(x+y-z)+\\cos(x+z)+\\cos(y+z)}{3}\\right),\n\\end{aligned}\n$$\n\n$$\nf(t)=2\\frac{\\eta}{\\pi}\\operatorname{sinc}^{2}(\\eta t)\\,P(at,bt,t).\n$$",
+      "id": "explicit-density",
+      "lean_fragment": "(∀ t : ℝ, density t =\n      2 * ((1 / 1024 : ℝ) / Real.pi) * Real.sinc ((1 / 1024 : ℝ) * t) ^ 2 *\n        ((1 - (Real.cos (2 * (a * t) + b * t) + Real.cos (a * t + 2 * (b * t)) +\n                 Real.cos (a * t - b * t)) / 4) *\n         (1 - (Real.cos (a * t + b * t - t) + Real.cos (a * t + t) +\n                 Real.cos (b * t + t)) / 3))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $f(t)\\ge 0$ for every real $t$, that $f$ is $C^\\infty$ and Lebesgue integrable on $(0,\\infty)$, and that $\\int_0^\\infty f(t)\\,dt=1$.",
+      "id": "nonnegative",
+      "lean_fragment": "(∀ t : ℝ, 0 ≤ density t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $f(t)\\ge 0$ for every real $t$, that $f$ is $C^\\infty$ and Lebesgue integrable on $(0,\\infty)$, and that $\\int_0^\\infty f(t)\\,dt=1$.",
+      "id": "smooth",
+      "lean_fragment": "ContDiffOn ℝ ⊤ density (Ioi 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $f(t)\\ge 0$ for every real $t$, that $f$ is $C^\\infty$ and Lebesgue integrable on $(0,\\infty)$, and that $\\int_0^\\infty f(t)\\,dt=1$.",
+      "id": "integrable",
+      "lean_fragment": "IntegrableOn density (Ioi 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $f(t)\\ge 0$ for every real $t$, that $f$ is $C^\\infty$ and Lebesgue integrable on $(0,\\infty)$, and that $\\int_0^\\infty f(t)\\,dt=1$.",
+      "id": "mass",
+      "lean_fragment": "(∫ t in Ioi (0 : ℝ), density t) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also establish the exact cosine moments for every ordered pair of mode indices $r,s$.\n\n$$\n\\int_0^\\infty f(t)\\cos((\\lambda_r-\\lambda_s)t)\\,dt\n=\\begin{cases}\n1 & r=s,\\\\\n-1/8 & r\\ne s\\ \\text{and}\\ r\\equiv s\\pmod{2},\\\\\n0 & r\\not\\equiv s\\pmod{2}.\n\\end{cases}\n$$",
+      "id": "cosine-moments",
+      "lean_fragment": "(∀ r s : Fin 8, (∫ t in Ioi (0 : ℝ), density t *\n      Real.cos ((2 * Real.cos (((r.val : ℝ) + 1) * Real.pi / 9) -\n                 2 * Real.cos (((s.val : ℝ) + 1) * Real.pi / 9)) * t)) =\n      if r = s then 1 else if r.val % 2 = s.val % 2 then -(1 / 8 : ℝ) else 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same density must give, for every ordered pair of vertices $u,v$,\n\n$$\n\\int_0^\\infty f(t)\\,\\bigl|(\\exp(itA))_{uv}\\bigr|^2\\,dt=\\frac18.\n$$",
+      "id": "uniform-mixing",
+      "lean_fragment": "(∀ u v : Fin 8, (∫ t in Ioi (0 : ℝ), density t *\n      Complex.normSq ((NormedSpace.exp (((t : ℂ) * Complex.I) • VirenP8DensityTarget.adjacency)) u v)) =\n        1 / 8)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d05891bde925b3e2201eab6af77e3df556cff96",
+  "reading": {
+    "en": {
+      "contribution": "The target verifies a closed formula with a specified scale, the probability-density properties, all 64 ordered cosine moments and exact uniform average mixing for all 64 ordered vertex pairs.",
+      "credit": "Shourya Viren poses the question and proves smooth-density existence under the finite-certificate hypotheses. Viren credits Kang for necessity of the coherence values. TrureTuring supplies the explicit construction and formal proof.",
+      "motivation": "Viren §7 item three asks for a natural explicit sampling density on the eight-vertex path. Proposition 3.7 proves smooth-density existence by choosing a sufficiently small smoothing parameter.",
+      "statement": "Is there a natural explicit sampling density that gives exact uniform average mixing on $P_8$? Take $a=2\\cos(2\\pi/9)$, $b=2\\cos(4\\pi/9)$ and $\\eta=1/1024$ and consider the following proposed construction.\n\n$$\n\\begin{aligned}\nP(x,y,z)={}&\\left(1-\\frac{\\cos(2x+y)+\\cos(x+2y)+\\cos(x-y)}{4}\\right)\\\\\n&{}\\times\\left(1-\\frac{\\cos(x+y-z)+\\cos(x+z)+\\cos(y+z)}{3}\\right),\n\\end{aligned}\n$$\n\n$$\nf(t)=2\\frac{\\eta}{\\pi}\\operatorname{sinc}^{2}(\\eta t)\\,P(at,bt,t).\n$$\n\nShow that $f(t)\\ge 0$ for every real $t$, that $f$ is $C^\\infty$ and Lebesgue integrable on $(0,\\infty)$, and that $\\int_0^\\infty f(t)\\,dt=1$. The same density must give, for every ordered pair of vertices $u,v$,\n\n$$\n\\int_0^\\infty f(t)\\,\\bigl|(\\exp(itA))_{uv}\\bigr|^2\\,dt=\\frac18.\n$$\n\nAlso establish the exact cosine moments for every ordered pair of mode indices $r,s$.\n\n$$\n\\int_0^\\infty f(t)\\cos((\\lambda_r-\\lambda_s)t)\\,dt\n=\\begin{cases}\n1 & r=s,\\\\\n-1/8 & r\\ne s\\ \\text{and}\\ r\\equiv s\\pmod{2},\\\\\n0 & r\\not\\equiv s\\pmod{2}.\n\\end{cases}\n$$",
+      "title": "An explicit sampling density for uniform average mixing on the eight-vertex path"
+    },
+    "zh": {
+      "contribution": "冻结目标给出尺度固定的闭式密度，验证其概率密度条件和全部 64 个有序模态对的余弦矩，并证明全部 64 个有序顶点对精确均匀平均混合。",
+      "credit": "Shourya Viren 提出该问题并证明有限证书假设下光滑密度存在。论文将所需相干值的必要性归功于 Kang。TrureTuring 给出本题闭式构造和形式化证明。",
+      "motivation": "Viren 第 7 节第三问要求给出八顶点路径上一种自然的显式采样密度。命题 3.7 通过选取充分小的平滑参数证明光滑密度存在。",
+      "statement": "八顶点路径 $P_8$ 是否存在自然的显式采样密度，使量子游走实现精确的均匀平均混合？取 $a=2\\cos(2\\pi/9)$、$b=2\\cos(4\\pi/9)$、$\\eta=1/1024$，考察以下候选构造。\n\n$$\n\\begin{aligned}\nP(x,y,z)={}&\\left(1-\\frac{\\cos(2x+y)+\\cos(x+2y)+\\cos(x-y)}{4}\\right)\\\\\n&{}\\times\\left(1-\\frac{\\cos(x+y-z)+\\cos(x+z)+\\cos(y+z)}{3}\\right),\n\\end{aligned}\n$$\n\n$$\nf(t)=2\\frac{\\eta}{\\pi}\\operatorname{sinc}^{2}(\\eta t)\\,P(at,bt,t).\n$$\n\n证明对每个实数 $t$ 都有 $f(t)\\ge 0$，$f$ 在 $(0,\\infty)$ 上属于 $C^\\infty$ 且勒贝格可积，并满足 $\\int_0^\\infty f(t)\\,dt=1$。证明同一个密度对每一对有序顶点 $u,v$ 都给出下式。\n\n$$\n\\int_0^\\infty f(t)\\,\\bigl|(\\exp(itA))_{uv}\\bigr|^2\\,dt=\\frac18.\n$$\n\n同时证明对每一对有序模态指标 $r,s$ 都有以下精确的余弦矩。\n\n$$\n\\int_0^\\infty f(t)\\cos((\\lambda_r-\\lambda_s)t)\\,dt\n=\\begin{cases}\n1 & r=s,\\\\\n-1/8 & r\\ne s\\ \\text{且}\\ r\\equiv s\\pmod{2},\\\\\n0 & r\\not\\equiv s\\pmod{2}.\n\\end{cases}\n$$",
+      "title": "八顶点路径均匀平均混合的显式采样密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090349-A2C4-VirenP8ExplicitSamplingDensity",
+  "review_scope": {
+    "boundary_cases": "Sinc takes its extended value at zero. Nonnegativity covers every real t, and the sampling integrals use strictly positive times. Both pairwise conclusions include diagonal pairs and endpoints.",
+    "correspondence": {
+      "conclusion": "The explicit function is nonnegative, smooth and integrable on the indicated domains, has mass one, takes the specified cosine moments and gives entrywise one eighth for the average mixing.",
+      "correspondence": "Use q=9 and add one to each Fin 8 index to match the paper numbering. This preserves the parity comparison. The path adjacency comes from consecutive vertices, and the positive-time density gives the law in equations (1.1) through (1.3).",
+      "definitions": "Viren §1.1 defines U(t)=exp(itA) and the mixing matrix by squared entry moduli. Section 2 gives the path spectrum and cosine coherences. The frozen manuscript fixes zero-based numbering and the unnormalized sinc convention.",
+      "hypotheses": "The statement fixes P8, Lebesgue integration on positive times, two real frequencies and one real scale. It specifies the real-time density pointwise and uses that density in every integral.",
+      "reviewer": "site-review-y0rx28tbcojy9HV7T3rCj5gDwuVY6HOYmiaMjIFxx3I",
+      "scope": "The target gives a concrete affirmative construction for §7 item three and specifies its cosine moments. Section 7 item two separately asks for the minimum finite support and for a support of fewer than seventeen times.",
+      "source_statement": "Shourya Viren, arXiv:2612.12347v1, §7 item three at #S7.p3.1 asks for a natural explicit sampling density on the eight-vertex path. The frozen manuscript presents one candidate answering that question."
+    },
+    "dependencies": "Viren §1.1 equations (1.1) through (1.3), §2 equation (2.1) and Proposition 2.5 for sufficient coherences, and Proposition 3.7 for existence context. The target is Mathlib-only. The citation proof uses the pinned TrureTuring ExplicitDensity.result.",
+    "domains": "Real-valued density on the real line. Smoothness, integrability and all integrals use the open positive half-line. The adjacency and walk matrices are complex and the two index sets are both Fin 8.",
+    "nonvacuity": "Exact equalities specify the constants and one candidate density, the unit integral makes the sampling probability nonzero, and each pairwise conclusion ranges over 64 ordered pairs.",
+    "preparer": "site-publication-4d05891bde925b3e2201eab6af77e3df556cff96",
+    "reviewer": "site-review-y0rx28tbcojy9HV7T3rCj5gDwuVY6HOYmiaMjIFxx3I",
+    "source_sha256": "1dfddc206458fcfeaeefd12830c9d956feeb2b7b10ee9e743a48be4f5ee5ce28",
+    "target_digest": "d7b02738cb6e769a88688ed8d8b4159d03e253e22a0b823009d498184996b84d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shourya Viren"
+    ],
+    "locator": "arXiv:2612.12347v1, §7, third question (#S7.p3.1), “Third, is there a natural explicit sampling density on P₈?” The mixing matrix and its average are defined in §1.1, equations (1.1)–(1.3).",
+    "path": "README.md",
+    "prior_credit": "Shourya Viren poses the explicit density question in §7. Proposition 3.7 proves existence of a smooth sampling density under the finite certificate hypotheses, and §7 asks for an explicit formula. The TrureTuring team proves the displayed construction in D5.S3.Quantum.Walks.VirenP8.ExplicitDensity.result at commit 76d1f264787e2e77f8e41874d41b5ceb1bae65eb, including all ordered mode moments and all ordered vertex mixing integrals. The finite support bound of at most sixteen times is the separate §7 second-item subquestion recorded as L4H-20261210-070839-90D6-VirenP8UniformAverageMixingSixteenTimes.",
+    "revision": "4d05891bde925b3e2201eab6af77e3df556cff96",
+    "sha256": "1dfddc206458fcfeaeefd12830c9d956feeb2b7b10ee9e743a48be4f5ee5ce28"
+  },
+  "source_digest": "1dfddc206458fcfeaeefd12830c9d956feeb2b7b10ee9e743a48be4f5ee5ce28",
+  "sources": {
+    "README.md": {
+      "sha256": "1dfddc206458fcfeaeefd12830c9d956feeb2b7b10ee9e743a48be4f5ee5ce28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\n\n/-- The complex adjacency matrix of the path on the vertices `0, …, 7`. -/\ndef VirenP8DensityTarget.adjacency : Matrix (Fin 8) (Fin 8) ℂ :=\n  Matrix.of fun u v => if u.val + 1 = v.val ∨ v.val + 1 = u.val then 1 else 0\n\n/-- The explicit density, its cosine moments, and uniform average mixing on the path. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (a b eta : ℝ) (density : ℝ → ℝ),\n    a = 2 * Real.cos (2 * Real.pi / 9) ∧\n    b = 2 * Real.cos (4 * Real.pi / 9) ∧\n    eta = 1 / 1024 ∧\n    (∀ t : ℝ, density t =\n      2 * ((1 / 1024 : ℝ) / Real.pi) * Real.sinc ((1 / 1024 : ℝ) * t) ^ 2 *\n        ((1 - (Real.cos (2 * (a * t) + b * t) + Real.cos (a * t + 2 * (b * t)) +\n                 Real.cos (a * t - b * t)) / 4) *\n         (1 - (Real.cos (a * t + b * t - t) + Real.cos (a * t + t) +\n                 Real.cos (b * t + t)) / 3))) ∧\n    (∀ t : ℝ, 0 ≤ density t) ∧\n    ContDiffOn ℝ ⊤ density (Ioi 0) ∧\n    IntegrableOn density (Ioi 0) ∧\n    (∫ t in Ioi (0 : ℝ), density t) = 1 ∧\n    (∀ r s : Fin 8, (∫ t in Ioi (0 : ℝ), density t *\n      Real.cos ((2 * Real.cos (((r.val : ℝ) + 1) * Real.pi / 9) -\n                 2 * Real.cos (((s.val : ℝ) + 1) * Real.pi / 9)) * t)) =\n      if r = s then 1 else if r.val % 2 = s.val % 2 then -(1 / 8 : ℝ) else 0) ∧\n    (∀ u v : Fin 8, (∫ t in Ioi (0 : ℝ), density t *\n      Complex.normSq ((NormedSpace.exp (((t : ℂ) * Complex.I) • VirenP8DensityTarget.adjacency)) u v)) =\n        1 / 8)\n",
+    "state": "preparing",
+    "target_digest": "d7b02738cb6e769a88688ed8d8b4159d03e253e22a0b823009d498184996b84d"
+  },
+  "target_id": "proposition"
+}
