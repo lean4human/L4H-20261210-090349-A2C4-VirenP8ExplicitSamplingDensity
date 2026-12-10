@@ -24,6 +24,30 @@
           "value": "闭式公式给出实现精确均匀平均混合的连续观测时间分布。余弦矩刻画同一个分布对每一对谱模态的作用。"
         }
       },
+      "review": {
+        "boundary_cases": "Sinc takes its extended value at zero. Nonnegativity covers every real t, and the sampling integrals use strictly positive times. Both pairwise conclusions include diagonal pairs and endpoints.",
+        "correspondence": {
+          "conclusion": "The explicit function is nonnegative, smooth and integrable on the indicated domains, has mass one, takes the specified cosine moments and gives entrywise one eighth for the average mixing.",
+          "correspondence": "Use q=9 and add one to each Fin 8 index to match the paper numbering. This preserves the parity comparison. The path adjacency comes from consecutive vertices, and the positive-time density gives the law in equations (1.1) through (1.3).",
+          "definitions": "Viren §1.1 defines U(t)=exp(itA) and the mixing matrix by squared entry moduli. Section 2 gives the path spectrum and cosine coherences. The frozen manuscript fixes zero-based numbering and the unnormalized sinc convention.",
+          "hypotheses": "The statement fixes P8, Lebesgue integration on positive times, two real frequencies and one real scale. It specifies the real-time density pointwise and uses that density in every integral.",
+          "reviewer": "site-review-y0rx28tbcojy9HV7T3rCj5gDwuVY6HOYmiaMjIFxx3I",
+          "scope": "The target gives a concrete affirmative construction for §7 item three and specifies its cosine moments. Section 7 item two separately asks for the minimum finite support and for a support of fewer than seventeen times.",
+          "source_statement": "Shourya Viren, arXiv:2612.12347v1, §7 item three at #S7.p3.1 asks for a natural explicit sampling density on the eight-vertex path. The frozen manuscript presents one candidate answering that question."
+        },
+        "dependencies": "Viren §1.1 equations (1.1) through (1.3), §2 equation (2.1) and Proposition 2.5 for sufficient coherences, and Proposition 3.7 for existence context. The target is Mathlib-only. The citation proof uses the pinned TrureTuring ExplicitDensity.result.",
+        "domains": "Real-valued density on the real line. Smoothness, integrability and all integrals use the open positive half-line. The adjacency and walk matrices are complex and the two index sets are both Fin 8.",
+        "evidence": {
+          "audit_sha256": "cbebe611825a3c9b39b1fbe1144ef2529cb7f457f3e9965f563429897af54254",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7fc6a4f139d334b9378e14560972a9d6e6fca0192a95b0c27cc5335d65c6b279"
+        },
+        "nonvacuity": "Exact equalities specify the constants and one candidate density, the unit integral makes the sampling probability nonzero, and each pairwise conclusion ranges over 64 ordered pairs.",
+        "preparer": "site-publication-4d05891bde925b3e2201eab6af77e3df556cff96",
+        "reviewer": "site-review-y0rx28tbcojy9HV7T3rCj5gDwuVY6HOYmiaMjIFxx3I",
+        "source_sha256": "1dfddc206458fcfeaeefd12830c9d956feeb2b7b10ee9e743a48be4f5ee5ce28",
+        "target_digest": "d7b02738cb6e769a88688ed8d8b4159d03e253e22a0b823009d498184996b84d"
+      },
       "source": {
         "authors": [
           "Shourya Viren"
@@ -34,7 +58,7 @@
         "revision": "4d05891bde925b3e2201eab6af77e3df556cff96",
         "sha256": "1dfddc206458fcfeaeefd12830c9d956feeb2b7b10ee9e743a48be4f5ee5ce28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7b02738cb6e769a88688ed8d8b4159d03e253e22a0b823009d498184996b84d"
     }
   }
